@@ -337,7 +337,7 @@
         </footer>
     </div>
 
-    <script src="script.js?v=12"></script>
+    <script src="script.js?v=13"></script>
     <script>
         const WA_ADMIN = "6285716899601";
 
@@ -432,13 +432,6 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            const namaTersimpan = localStorage.getItem("tk_nama") || "";
-            const kampusTersimpan = localStorage.getItem("tk_kampus") || "";
-
-            if (namaTersimpan.trim() !== "") {
-                bukaDashboard(namaTersimpan, kampusTersimpan);
-            }
-
             document.getElementById("entryForm")?.addEventListener("submit", (e) => {
                 e.preventDefault();
                 const nama = document.getElementById("namaMhs").value.trim();
