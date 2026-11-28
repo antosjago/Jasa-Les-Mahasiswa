@@ -9,12 +9,9 @@ function tampilkanFormSetelahLogo() {
 
     setTimeout(() => {
         logoStage.style.display = 'none';
-        const nama = localStorage.getItem('tk_nama') || '';
-        if (nama.trim()) {
-            bukaDashboard(nama, localStorage.getItem('tk_kampus') || '');
-        } else {
-            entryCard.classList.add('quick-entry-show');
-        }
+        document.getElementById('namaMhs').value = localStorage.getItem('tk_nama') || '';
+        document.getElementById('asalKampus').value = localStorage.getItem('tk_kampus') || '';
+        entryCard.classList.add('quick-entry-show');
     }, 1450);
 }
 
