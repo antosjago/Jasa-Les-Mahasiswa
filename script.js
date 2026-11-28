@@ -9,7 +9,12 @@ function tampilkanFormSetelahLogo() {
 
     setTimeout(() => {
         logoStage.style.display = 'none';
-        entryCard.classList.add('quick-entry-show');
+        const nama = localStorage.getItem('tk_nama') || '';
+        if (nama.trim()) {
+            bukaDashboard(nama, localStorage.getItem('tk_kampus') || '');
+        } else {
+            entryCard.classList.add('quick-entry-show');
+        }
     }, 1450);
 }
 
