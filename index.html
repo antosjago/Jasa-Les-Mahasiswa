@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TemanKuliah — Selamat Datang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=12">
+</head>
+<body class="splash-body" id="appBody" onload="handleSplashLoad()">
+
+    <div class="splash-wrapper" id="splashWrapper">
+        <div class="splash-glow"></div>
+
+        <!-- Tahap 1: Animasi Logo -->
+        <div id="logoStage">
+            <div class="splash-logo-stage">
+                <div class="splash-ring"></div>
+                <div class="splash-badge">TK</div>
+            </div>
+            <h1 class="splash-brand">Teman<span>Kuliah.</span></h1>
+            <p class="splash-tagline">Jasa Les & Konsultasi Tugas Mahasiswa • Lintas Kampus</p>
+        </div>
+
+        <!-- Tahap 2: Form Nama & Asal Kampus -->
+        <div id="quickEntryCard" class="quick-entry-card">
+            <h2>Halo Mahasiswa!</h2>
+            <p class="quick-entry-sub">Isi nama dan asal kampusmu dulu sebelum masuk ke dashboard.</p>
+
+            <form id="entryForm" class="auth-form">
+                <div class="form-group">
+                    <label for="namaMhs">Nama Lengkap</label>
+                    <input type="text" id="namaMhs" name="nama_mhs" required placeholder="Contoh: Budi Santoso">
+                </div>
+
+                <div class="form-group">
+                    <label for="asalKampus">Asal Kampus</label>
+                    <input type="text" id="asalKampus" name="asal_kampus" required placeholder="Contoh: Universitas Indonesia / Binus / Kampus lain">
+                </div>
+
+                <button type="submit" class="btn btn-amber btn-block">
+                    Masuk ke Dashboard →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tampilan Dashboard (muncul setelah submit nama & asal kampus) -->
+    <div id="dashboardSection" style="display: none;">
+        <nav class="navbar">
+            <div class="container nav-content">
+                <a href="#top" class="logo">Teman<span>Kuliah.</span></a>
+                <div class="nav-links">
+                    <a href="#layanan">Layanan</a>
+                    <a href="#pengajar">Cari Pengajar</a>
+                    <a href="#booking">Jadwal Fleksibel</a>
+                </div>
+                <a href="#booking" class="btn btn-primary btn-sm">Booking Sesi</a>
+            </div>
+        </nav>
+
+        <header id="top" class="hero hero-elegant">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="container hero-grid">
+                <div class="hero-text reveal-item is-visible">
+                    <span class="badge-amber" id="dashBadge">Dashboard Mahasiswa</span>
+                    <h1 id="dashTitle">Pahami Materi Kuliah Lebih Cepat, Tugas Kelar Tanpa Panik.</h1>
+                    <p>Bimbingan belajar mata kuliah secara individu maupun kelompok kecil. Terbuka untuk mahasiswa berbagai kampus dengan jadwal fleksibel.</p>
+                    <div class="hero-buttons">
+                        <a href="#booking" class="btn btn-amber">Atur Jadwal Sekarang</a>
+                        <a href="#pengajar" class="btn btn-outline">Lihat Daftar Pengajar</a>
+                        <button type="button" id="gantiProfilBtn" class="btn btn-outline">Ganti Nama / Kampus</button>
+                    </div>
+                </div>
+
+                <div class="hero-card glass-card reveal-item is-visible">
+                    <h3>Ringkasan Platform</h3>
+                    <div class="highlight-item">
+                        <div class="num">01</div>
+                        <div>
+                            <h4>Bimbingan Privat & Kelompok</h4>
+                            <p>Fokus mengejar materi kuliah, persiapan UTS/UAS, atau diskusi santai bareng teman.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="num">02</div>
+                        <div>
+                            <h4>Konsultasi & Bedah Tugas</h4>
+                            <p>Diskusi langsung saat kesulitan mengerjakan tugas agar tidak terbengkalai.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="num">03</div>
+                        <div>
+                            <h4>100% Jadwal Fleksibel</h4>
+                            <p>Atur sesi belajar menyesuaikan jadwal kuliah dan kesibukanmu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section id="layanan" class="section container">
+            <div class="section-header reveal-item">
+                <h2>Pilihan Layanan Bimbingan</h2>
+                <p>Sesuaikan metode belajar dengan kebutuhan akademik dan target nilaimu semester ini.</p>
+            </div>
+            <div class="grid-3">
+                <div class="card card-elegant reveal-item">
+                    <div>
+                        <span class="tag tag-teal">Privat 1-on-1</span>
+                        <h3>Bimbingan Mata Kuliah</h3>
+                        <p class="desc">Pendampingan intensif untuk mengejar materi kuliah yang belum dikuasai agar siap menghadapi UTS & UAS.</p>
+                        <ul class="feature-list">
+                            <li>✓ Materi disesuaikan silabus kampus</li>
+                            <li>✓ Bebas tanya jawab tanpa malu</li>
+                            <li>✓ Pilihan Online (Zoom) / Offline</li>
+                        </ul>
+                    </div>
+                    <div class="price-box">
+                        <small>Mulai dari</small>
+                        <div class="price">Rp 50.000 <span>/ sesi (90 mnt)</span></div>
+                    </div>
+                </div>
+
+                <div class="card card-featured card-elegant reveal-item">
+                    <div>
+                        <span class="tag tag-amber">Paling Populer</span>
+                        <h3>Konsultasi & Diskusi Tugas</h3>
+                        <p class="desc">Sesi khusus membedah tugas kuliah, proyek, atau studi kasus yang bikin mentok agar selesai tepat waktu.</p>
+                        <ul class="feature-list">
+                            <li>✓ Kirim soal/brief sebelum sesi mulai</li>
+                            <li>✓ Bimbingan langkah demi langkah</li>
+                            <li>✓ Bisa booking mendadak (H-1)</li>
+                        </ul>
+                    </div>
+                    <div class="price-box">
+                        <small>Mulai dari</small>
+                        <div class="price text-amber">Rp 60.000 <span>/ sesi</span></div>
+                    </div>
+                </div>
+
+                <div class="card card-elegant reveal-item">
+                    <div>
+                        <span class="tag tag-amber-light">Kelompok Kecil (2-4 Org)</span>
+                        <h3>Belajar Bareng Teman</h3>
+                        <p class="desc">Belajar bareng teman sekelas dengan biaya jauh lebih hemat dan suasana diskusi yang interaktif.</p>
+                        <ul class="feature-list">
+                            <li>✓ Patungan biaya lebih terjangkau</li>
+                            <li>✓ Fokus bahas kisi-kisi ujian</li>
+                            <li>✓ Jadwal ditentukan kelompok</li>
+                        </ul>
+                    </div>
+                    <div class="price-box">
+                        <small>Mulai dari</small>
+                        <div class="price">Rp 30.000 <span>/ mahasiswa</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pengajar" class="section bg-white border-y">
+            <div class="container">
+                <div class="mentor-header reveal-item">
+                    <div>
+                        <h2>Pengajar Kompeten & Terpercaya</h2>
+                        <p>Pilih mentor sesuai rumpun mata kuliah yang sedang kamu ambil.</p>
+                    </div>
+                    <div class="filter-group">
+                        <button type="button" class="filter-btn active" onclick="filterMentor('all', this)">Semua</button>
+                        <button type="button" class="filter-btn" onclick="filterMentor('teknik', this)">IT & Teknik</button>
+                        <button type="button" class="filter-btn" onclick="filterMentor('ekonomi', this)">Ekonomi & Bisnis</button>
+                        <button type="button" class="filter-btn" onclick="filterMentor('umum', this)">Statistika & Umum</button>
+                        <button type="button" class="filter-btn" onclick="filterMentor('mesin', this)">Teknik Mesin</button>
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <div class="mentor-card mentor-elegant reveal-item" data-category="teknik">
+                        <div class="mentor-profile">
+                            <div class="avatar bg-teal">JT</div>
+                            <div>
+                                <h4>Janis Tri Putra, S.Kom</h4>
+                                <span>Asisten Lab • IPK 3.80</span>
+                            </div>
+                        </div>
+                        <p>Spesialis Algoritma, Pemrograman Web (PHP/JS), Basis Data, dan Struktur Data.</p>
+                        <div class="mentor-footer">
+                            <span>⭐ 4.9 (48 Sesi)</span>
+                            <button type="button" onclick="pilihMentor('Janis Tri Putra, S.Kom - IT/Programming')">Pilih Pengajar →</button>
+                        </div>
+                    </div>
+
+                    <div class="mentor-card mentor-elegant reveal-item" data-category="ekonomi">
+                        <div class="mentor-profile">
+                            <div class="avatar bg-amber">AL</div>
+                            <div>
+                                <h4>Alivia, S.E</h4>
+                                <span>Asdos Akuntansi • IPK 3.89</span>
+                            </div>
+                        </div>
+                        <p>Spesialis Pengantar Akuntansi, Manajemen Keuangan, Ekonomi Mikro, dan Excel Bisnis.</p>
+                        <div class="mentor-footer">
+                            <span>⭐ 5.0 (62 Sesi)</span>
+                            <button type="button" onclick="pilihMentor('Alivia, S.E - Ekonomi/Akuntansi')">Pilih Pengajar →</button>
+                        </div>
+                    </div>
+
+                    <div class="mentor-card mentor-elegant reveal-item" data-category="umum">
+                        <div class="mentor-profile">
+                            <div class="avatar bg-dark">AD</div>
+                            <div>
+                                <h4>Adina, S.Si</h4>
+                                <span>Mentor Kalkulus & Statistika</span>
+                            </div>
+                        </div>
+                        <p>Spesialis Kalkulus Dasar, Statistika Penelitian (SPSS), dan Metode Kuantitatif.</p>
+                        <div class="mentor-footer">
+                            <span>⭐ 4.9 (39 Sesi)</span>
+                            <button type="button" onclick="pilihMentor('Adina, S.Si - Kalkulus/Statistika')">Pilih Pengajar →</button>
+                        </div>
+                    </div>
+
+                    <div class="mentor-card mentor-elegant reveal-item" data-category="mesin">
+                        <div class="mentor-profile">
+                            <div class="avatar bg-teal">DF</div>
+                            <div>
+                                <h4>Daffa, S.T.</h4>
+                                <span>Mentor Teknik Mesin & CAD</span>
+                            </div>
+                        </div>
+                        <p>Spesialis Termodinamika, Mekanika Fluida, Elemen Mesin, Statika Struktur, dan Gambar Teknik (AutoCAD/SolidWorks).</p>
+                        <div class="mentor-footer">
+                            <span>⭐ 4.9 (39 Sesi)</span>
+                            <button type="button" onclick="pilihMentor('Daffa, S.T. - Teknik Mesin')">Pilih Pengajar →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="section container">
+            <div class="form-wrapper form-elegant reveal-item">
+                <div class="form-header">
+                    <h2>Atur Jadwal & Konsultasi Materi</h2>
+                    <p>Isi detail kebutuhan belajarmu lalu kirim langsung ke WhatsApp admin.</p>
+                </div>
+
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingIdentitas">Nama Lengkap, Kampus & Jurusan</label>
+                            <input type="text" id="bookingIdentitas" required placeholder="Contoh: Budi - Teknik Informatika">
+                        </div>
+                        <div class="form-group">
+                            <label for="layananSelect">Jenis Layanan</label>
+                            <select id="layananSelect" onchange="hitungEstimasi()">
+                                <option value="Bimbingan Privat (1-on-1)">Bimbingan Privat (1-on-1)</option>
+                                <option value="Konsultasi & Diskusi Tugas">Konsultasi & Diskusi Tugas</option>
+                                <option value="Belajar Kelompok Kecil (2-4 Orang)">Belajar Kelompok Kecil (2-4 Orang)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingMatkul">Mata Kuliah / Topik</label>
+                            <input type="text" id="bookingMatkul" required placeholder="Contoh: Termodinamika / Pemrograman Web">
+                        </div>
+                        <div class="form-group">
+                            <label for="mentorInput">Preferensi Pengajar (Opsional)</label>
+                            <input type="text" id="mentorInput" placeholder="Pilih dari daftar atau biarkan kosong">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingJadwal">Jadwal Belajar yang Diinginkan</label>
+                            <input type="datetime-local" id="bookingJadwal" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingMetode">Metode Pertemuan</label>
+                            <select id="bookingMetode">
+                                <option value="Online (Zoom / Google Meet)">Online (Zoom / Google Meet)</option>
+                                <option value="Offline (Area Kampus / Kafe)">Offline (Area Kampus / Kafe)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingCatatan">Detail Materi atau Tugas yang Sulit Dipahami</label>
+                        <textarea id="bookingCatatan" rows="3" required placeholder="Ceritakan bagian mana yang bikin bingung atau detail tugas yang ingin didiskusikan..."></textarea>
+                    </div>
+
+                    <div class="payment-box">
+                        <div class="payment-header">
+                            <h4>Metode & Estimasi Pembayaran</h4>
+                            <span id="estimasiHarga" class="price-badge">Rp 50.000</span>
+                        </div>
+                        <p class="payment-note">
+                            Pembayaran dilakukan setelah jadwal & mentor dikonfirmasi admin (DP / pelunasan sebelum sesi dimulai).
+                        </p>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="jumlahInput">Jumlah Sesi / Peserta</label>
+                                <input type="number" id="jumlahInput" min="1" max="20" value="1" oninput="hitungEstimasi()">
+                            </div>
+                            <div class="form-group">
+                                <label for="pembayaranSelect">Metode Pembayaran</label>
+                                <select id="pembayaranSelect">
+                                    <option value="Transfer Bank (BCA / Mandiri / BRI)">Transfer Bank (BCA / Mandiri / BRI)</option>
+                                    <option value="E-Wallet (GoPay / DANA / OVO)">E-Wallet (GoPay / DANA / OVO)</option>
+                                    <option value="Tunai (Khusus Sesi Offline)">Tunai (Khusus Sesi Offline)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="payment-info-list">
+                            <div><strong>Transfer BCA:</strong> 1234-567-890 a.n. TemanKuliah</div>
+                            <div><strong>DANA / GoPay / OVO:</strong> 0812-3456-7890</div>
+                            <div><strong>Tunai:</strong> Bayar saat sesi offline</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-amber btn-block btn-shimmer">
+                        Kirim Jadwal & Lanjut ke WhatsApp
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p class="footer-brand">TemanKuliah.</p>
+            <p>Pendamping Belajar & Diskusi Tugas Mahasiswa yang Terarah dan Fleksibel.</p>
+        </footer>
+    </div>
+
+    <script src="script.js?v=12"></script>
+    <script>
+        const WA_ADMIN = "6285716899601";
+
+        function formatRupiah(angka) {
+            return "Rp " + Number(angka).toLocaleString("id-ID");
+        }
+
+        function hitungEstimasi() {
+            const layananEl = document.getElementById("layananSelect");
+            const jumlahEl = document.getElementById("jumlahInput");
+            const badgeEl = document.getElementById("estimasiHarga");
+            if (!layananEl || !jumlahEl || !badgeEl) return;
+
+            let harga = 50000;
+            if (layananEl.value.includes("Konsultasi")) harga = 60000;
+            if (layananEl.value.includes("Kelompok")) harga = 30000;
+
+            const qty = Math.max(1, parseInt(jumlahEl.value || "1", 10));
+            badgeEl.textContent = formatRupiah(harga * qty);
+        }
+
+        function filterMentor(kategori, btn) {
+            document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+
+            document.querySelectorAll(".mentor-card").forEach((card) => {
+                const cocok = kategori === "all" || card.dataset.category === kategori;
+                card.style.display = cocok ? "flex" : "none";
+            });
+        }
+
+        function pilihMentor(namaMentor) {
+            const input = document.getElementById("mentorInput");
+            if (input) input.value = namaMentor;
+            document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function aktifkanScrollReveal() {
+            const items = document.querySelectorAll(".reveal-item:not(.is-visible)");
+            if (!("IntersectionObserver" in window)) {
+                items.forEach((el) => el.classList.add("is-visible"));
+                return;
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            items.forEach((el) => observer.observe(el));
+        }
+
+        function bukaDashboard(nama, kampus) {
+            const body = document.getElementById("appBody");
+            const splash = document.getElementById("splashWrapper");
+            const dash = document.getElementById("dashboardSection");
+
+            body.classList.remove("splash-body");
+            body.classList.add("dash-elegant");
+            splash.style.display = "none";
+            dash.style.display = "block";
+
+            const badge = document.getElementById("dashBadge");
+            const title = document.getElementById("dashTitle");
+            const identitas = document.getElementById("bookingIdentitas");
+
+            if (badge) badge.textContent = kampus ? `${kampus} • Dashboard Mahasiswa` : "Dashboard Mahasiswa";
+            if (title) title.textContent = nama
+                ? `Halo ${nama}, Pahami Materi Kuliah Lebih Cepat.`
+                : "Pahami Materi Kuliah Lebih Cepat, Tugas Kelar Tanpa Panik.";
+            if (identitas) identitas.value = kampus ? `${nama} - ${kampus}` : nama;
+
+            hitungEstimasi();
+            aktifkanScrollReveal();
+        }
+
+        function handleSplashLoad() {
+            if (typeof tampilkanFormSetelahLogo === "function") {
+                tampilkanFormSetelahLogo();
+            } else {
+                setTimeout(() => {
+                    document.getElementById("logoStage")?.classList.add("logo-stage-hide");
+                    setTimeout(() => {
+                        const logo = document.getElementById("logoStage");
+                        if (logo) logo.style.display = "none";
+                        document.getElementById("quickEntryCard")?.classList.add("quick-entry-show");
+                    }, 300);
+                }, 1200);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const namaTersimpan = localStorage.getItem("tk_nama") || "";
+            const kampusTersimpan = localStorage.getItem("tk_kampus") || "";
+
+            if (namaTersimpan.trim() !== "") {
+                bukaDashboard(namaTersimpan, kampusTersimpan);
+            }
+
+            document.getElementById("entryForm")?.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const nama = document.getElementById("namaMhs").value.trim();
+                const kampus = document.getElementById("asalKampus").value.trim();
+                localStorage.setItem("tk_nama", nama);
+                localStorage.setItem("tk_kampus", kampus);
+                bukaDashboard(nama, kampus);
+            });
+
+            document.getElementById("gantiProfilBtn")?.addEventListener("click", () => {
+                localStorage.removeItem("tk_nama");
+                localStorage.removeItem("tk_kampus");
+                window.location.reload();
+            });
+
+            document.getElementById("bookingForm")?.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const identitas = document.getElementById("bookingIdentitas").value.trim();
+                const layanan = document.getElementById("layananSelect").value;
+                const matkul = document.getElementById("bookingMatkul").value.trim();
+                const mentor = document.getElementById("mentorInput").value.trim() || "Menyesuaikan";
+                const jadwal = document.getElementById("bookingJadwal").value;
+                const metode = document.getElementById("bookingMetode").value;
+                const catatan = document.getElementById("bookingCatatan").value.trim();
+                const jumlah = document.getElementById("jumlahInput").value;
+                const pembayaran = document.getElementById("pembayaranSelect").value;
+                const estimasi = document.getElementById("estimasiHarga").textContent;
+
+                const teks =
+                    `Halo Admin TemanKuliah, saya ingin booking sesi:%0A` +
+                    `- Nama/Kampus: ${encodeURIComponent(identitas)}%0A` +
+                    `- Layanan: ${encodeURIComponent(layanan)}%0A` +
+                    `- Mata Kuliah: ${encodeURIComponent(matkul)}%0A` +
+                    `- Mentor: ${encodeURIComponent(mentor)}%0A` +
+                    `- Jadwal: ${encodeURIComponent(jadwal)}%0A` +
+                    `- Metode: ${encodeURIComponent(metode)}%0A` +
+                    `- Jumlah: ${encodeURIComponent(jumlah)}%0A` +
+                    `- Pembayaran: ${encodeURIComponent(pembayaran)}%0A` +
+                    `- Estimasi: ${encodeURIComponent(estimasi)}%0A` +
+                    `- Catatan: ${encodeURIComponent(catatan)}`;
+
+                window.open(`https://wa.me/${WA_ADMIN}?text=${teks}`, "_blank", "noopener,noreferrer");
+            });
+        });
+    </script>
+</body>
+</html>
